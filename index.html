@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Migue Zablah - Operations Leader</title>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0F172A 100%);
+      color: #F1F5F9;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Advanced animated background with multiple layers */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+      animation: bgShift 20s ease-in-out infinite;
+    }
+
+    @keyframes bgShift {
+      0%, 100% {
+        filter: hue-rotate(0deg) brightness(1);
+      }
+      50% {
+        filter: hue-rotate(15deg) brightness(1.05);
+      }
+    }
+
+    /* Floating orbs background */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(600px at 20% 30%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+        radial-gradient(800px at 80% 70%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      25% { transform: translateY(-30px) translateX(20px); }
+      50% { transform: translateY(-60px) translateX(-30px); }
+      75% { transform: translateY(-30px) translateX(30px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 30px;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      animation: fadeInDown 0.8s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+      animation: floatOrb 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      left: -50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+      animation: floatOrb 8s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(40px, 30px); }
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      background: conic-gradient(from 0deg, #0EA5E9, #10B981, #F59E0B, #0EA5E9);
+      padding: 3px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 30px rgba(14, 165, 233, 0.4);
+      animation: profileFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes profileFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0F172A;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #0EA5E9, #10B981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+      position: relative;
+      z-index: 2;
+      letter-spacing: -1px;
+      font-weight: 700;
+    }
+
+    .title {
+      font-size: 1.3rem;
+      color: #CBD5E1;
+      margin-bottom: 15px;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-info a {
+      color: #0EA5E9;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #10B981;
+    }
+
+    section {
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(14, 165, 233, 0.3);
+      color: #0EA5E9;
+    }
+
+    .about-text {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-left: 3px solid #0EA5E9;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.7;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+    }
+
+    .about-text:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-left-color: #10B981;
+    }
+
+    .experience-item {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 100px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .experience-item:hover {
+      background: rgba(14, 165, 233, 0.1);
+      border-color: rgba(14, 165, 233, 0.3);
+      max-height: 1000px;
+      box-shadow: 0 12px 40px rgba(14, 165, 233, 0.15);
+    }
+
+    .experience-item:hover::before {
+      opacity: 1;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .exp-header h3 {
+      font-size: 1.25rem;
+      color: #0EA5E9;
+    }
+
+    .exp-header .years {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #F1F5F9;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .star-section {
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border-left: 3px solid;
+      animation: slideIn 0.4s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    .star-situation { border-left-color: #F59E0B; }
+    .star-task { border-left-color: #0EA5E9; }
+    .star-action { border-left-color: #10B981; }
+    .star-result { border-left-color: #06B6D4; }
+
+    .star-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .star-situation .star-label { color: #F59E0B; }
+    .star-task .star-label { color: #0EA5E9; }
+    .star-action .star-label { color: #10B981; }
+    .star-result .star-label { color: #06B6D4; }
+
+    .star-content {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #CBD5E1;
+    }
+
+    .star-content ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .star-content li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .star-content li:before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+      color: #0EA5E9;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .symphony-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .symphony-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .symphony-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+      animation: floatSmall 8s ease-in-out infinite;
+    }
+
+    .symphony-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.3);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+    }
+
+    .symphony-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #0EA5E9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .symphony-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #CBD5E1;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes floatSmall {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-30px, -30px) rotate(180deg); }
+    }
+
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .method-badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-badge::before {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      animation: floatTiny 6s ease-in-out infinite;
+    }
+
+    .method-badge:hover {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.4);
+      transform: scale(1.05);
+    }
+
+    .method-badge h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #0EA5E9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .method-badge p {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes floatTiny {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, 20px); }
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-box::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+      animation: floatMed 7s ease-in-out infinite;
+      top: -75px;
+      right: -75px;
+    }
+
+    .metric-box:hover {
+      border-color: rgba(14, 165, 233, 0.3);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+    }
+
+    .metric-number {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0EA5E9, #10B981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes floatMed {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-30px, -40px); }
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .skill-tag {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #0EA5E9;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-tag::before {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(14, 165, 233, 0.2);
+      border-radius: 50%;
+      animation: floatSkill 5s ease-in-out infinite;
+    }
+
+    .skill-tag:hover {
+      background: rgba(14, 165, 233, 0.25);
+      border-color: rgba(14, 165, 233, 0.5);
+      transform: translateY(-2px);
+    }
+
+    @keyframes floatSkill {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(10px, 10px); }
+    }
+
+    .contact-section {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+      animation: floatContact 10s ease-in-out infinite;
+      bottom: -150px;
+      left: -150px;
+    }
+
+    .contact-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #0EA5E9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-section a {
+      color: #0EA5E9;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-section a:hover {
+      color: #10B981;
+    }
+
+    .contact-section p {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes floatContact {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, 50px); }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .title { font-size: 1.1rem; }
+      .contact-info { gap: 10px; }
+      .experience-item:hover { max-height: 1500px; }
+      .symphony-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class='container'>
+    <section class='hero'>
+      <div class='profile-photo'>
+        <img src='profile.jpg' alt='Migue Zablah'>
+      </div>
+      <h1>Migue Zablah</h1>
+      <div class='title'>Operations Leader & Business Growth Catalyst</div>
+      <div class='contact-info'>
+        <span>📍 Barcelona, Spain</span>
+        <a href='mailto:miguezablah@gmail.com'>📧 Email</a>
+        <a href='tel:+34610938772'>📱 Call</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>About Me</h2>
+      <div class='about-text'>
+        I orchestrate operational excellence by blending process optimization with human-centered leadership. My approach transforms organizational chaos into competitive advantage. Scaling businesses through smart operations and data-driven insights. Tech and AI enthusiast who believes intelligent automation is the future of operations.
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience & Impact</h2>
+
+      <div class='experience-item'>
+        <div class='exp-header'>
+          <h3>Oliva Health</h3>
+          <div class='years'>2020-2024</div>
+        </div>
+        <div class='exp-role'>Operations Lead & Founding Team Member</div>
+        <div class='star-section star-situation'>
+          <div class='star-label'>Situation</div>
+          <div class='star-content'>Pre-seed mental wellbeing startup with zero operational foundation. European market expansion opportunity. 0-to-1 building challenge at startup velocity.</div>
+        </div>
+        <div class='star-section star-task'>
+          <div class='star-label'>Task</div>
+          <div class='star-content'><ul><li>First operational hire and founding team member</li><li>Own end-to-end operational architecture</li><li>Build global operations infrastructure for scale</li></ul></div>
+        </div>
+        <div class='star-section star-action'>
+          <div class='star-label'>Action</div>
+          <div class='star-content'><ul><li>Implemented lean operational frameworks</li><li>Built customer success and provider operations</li><li>Created data-driven KPI dashboards</li><li>Designed multi-market expansion playbooks</li></ul></div>
+        </div>
+        <div class='star-section star-result'>
+          <div class='star-label'>Result</div>
+          <div class='star-content'><ul><li>Scaled to 500+ organizations and 50,000+ users</li><li>Achieved 95% customer satisfaction rate</li><li>Expanded to UK and Europe as #1 platform</li><li>Reduced operational friction by 40%</li></ul></div>
+        </div>
+      </div>
+
+      <div class='experience-item'>
+        <div class='exp-header'>
+          <h3>Noise.app</h3>
+          <div class='years'>2019-2020</div>
+        </div>
+        <div class='exp-role'>Marketing & Operations Lead</div>
+        <div class='star-section star-situation'>
+          <div class='star-label'>Situation</div>
+          <div class='star-content'>High-growth startup hitting growth plateau. Saturated client acquisition market with rising CAC. Operational inefficiencies slowing revenue velocity.</div>
+        </div>
+        <div class='star-section star-task'>
+          <div class='star-label'>Task</div>
+          <div class='star-content'><ul><li>Optimize client acquisition funnel</li><li>Streamline operational workflows</li><li>Drive profitable growth through efficiency</li></ul></div>
+        </div>
+        <div class='star-section star-action'>
+          <div class='star-label'>Action</div>
+          <div class='star-content'><ul><li>Restructured client acquisition funnel</li><li>Implemented marketing automation systems</li><li>Created efficiency KPIs and dashboards</li></ul></div>
+        </div>
+        <div class='star-section star-result'>
+          <div class='star-label'>Result</div>
+          <div class='star-content'><ul><li>Increased funnel conversion efficiency by 32%</li><li>Reduced CAC by 18%</li><li>Saved 15 hours/week on processes</li></ul></div>
+        </div>
+      </div>
+
+      <div class='experience-item'>
+        <div class='exp-header'>
+          <h3>LIFULL Connect</h3>
+          <div class='years'>2014-2018</div>
+        </div>
+        <div class='exp-role'>Operations Manager</div>
+        <div class='star-section star-situation'>
+          <div class='star-label'>Situation</div>
+          <div class='star-content'>International real estate tech company in expansion. Complex multi-market operations across 6+ countries. High organizational complexity.</div>
+        </div>
+        <div class='star-section star-task'>
+          <div class='star-label'>Task</div>
+          <div class='star-content'><ul><li>Lead business operations strategy</li><li>Drive revenue growth through operations</li><li>Manage international team coordination</li></ul></div>
+        </div>
+        <div class='star-section star-action'>
+          <div class='star-label'>Action</div>
+          <div class='star-content'><ul><li>Implemented strategic frameworks</li><li>Built sales development programs</li><li>Designed workflow automation initiatives</li></ul></div>
+        </div>
+        <div class='star-section star-result'>
+          <div class='star-label'>Result</div>
+          <div class='star-content'><ul><li>Expanded market reach by 40%</li><li>Improved workflows by 35%</li><li>Scaled team from 8 to 40+ people</li><li>Increased revenue per employee by 28%</li></ul></div>
+        </div>
+      </div>
+
+      <div class='experience-item'>
+        <div class='exp-header'>
+          <h3>Dell.com</h3>
+          <div class='years'>2005-2012</div>
+        </div>
+        <div class='exp-role'>Operations Manager & Resolution Specialist</div>
+        <div class='star-section star-situation'>
+          <div class='star-label'>Situation</div>
+          <div class='star-content'>Global enterprise with massive operation scale. Complex customer satisfaction challenges. High-volume transaction environment.</div>
+        </div>
+        <div class='star-section star-task'>
+          <div class='star-label'>Task</div>
+          <div class='star-content'><ul><li>Manage large-scale operations</li><li>Lead high-performing teams</li><li>Solve complex customer issues</li></ul></div>
+        </div>
+        <div class='star-section star-action'>
+          <div class='star-label'>Action</div>
+          <div class='star-content'><ul><li>Built operational best practices</li><li>Created resolution methodologies</li><li>Implemented process standardization</li></ul></div>
+        </div>
+        <div class='star-section star-result'>
+          <div class='star-label'>Result</div>
+          <div class='star-content'><ul><li>Led teams supporting 1000+ customers</li><li>Maintained 92% satisfaction rating</li><li>Reduced resolution time by 25%</li><li>Trained 15+ operational leaders</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Operational Symphony</h2>
+      <div class='symphony-grid'>
+        <div class='symphony-card'>
+          <h3>Team Harmony</h3>
+          <p>Building cohesive remote teams across time zones. Great operations start with people. Fostering psychological safety, clear communication, and aligned goals.</p>
+        </div>
+        <div class='symphony-card'>
+          <h3>Process Rhythm</h3>
+          <p>Orchestrating workflows with precision while maintaining flexibility. Processes enable, not constrain. Eliminate friction and create space for innovation.</p>
+        </div>
+        <div class='symphony-card'>
+          <h3>Data Melody</h3>
+          <p>Turning analytics and insights into strategic music. Data tells the story of what works. Building dashboards that guide decisions and reveal opportunities.</p>
+        </div>
+        <div class='symphony-card'>
+          <h3>Customer Crescendo</h3>
+          <p>Scaling customer success without losing the personal touch. Growth should enhance experience. Designing operations that scale impact.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Methodologies & Frameworks</h2>
+      <div class='methods-grid'>
+        <div class='method-badge'><h4>STAR Methodology</h4><p>Situation-Task-Action-Result framework for impact storytelling</p></div>
+        <div class='method-badge'><h4>Lean Operations</h4><p>Eliminating waste, maximizing value in every process</p></div>
+        <div class='method-badge'><h4>Data-Driven Decisions</h4><p>KPI frameworks, dashboards, and predictive analytics</p></div>
+        <div class='method-badge'><h4>Agile Project Management</h4><p>Flexible, iterative approach to complex initiatives</p></div>
+        <div class='method-badge'><h4>Cross-Functional Leadership</h4><p>Orchestrating alignment across product, tech, and business</p></div>
+        <div class='method-badge'><h4>Remote-First Operations</h4><p>Async communication, distributed teams, global coordination</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Impact Metrics</h2>
+      <div class='metrics-grid'>
+        <div class='metric-box'><div class='metric-number'>4</div><div class='metric-label'>Companies Scaled</div></div>
+        <div class='metric-box'><div class='metric-number'>200+</div><div class='metric-label'>Teams Led</div></div>
+        <div class='metric-box'><div class='metric-number'>50K+</div><div class='metric-label'>Users Impacted</div></div>
+        <div class='metric-box'><div class='metric-number'>40%</div><div class='metric-label'>Avg Efficiency Gains</div></div>
+        <div class='metric-box'><div class='metric-number'>95%+</div><div class='metric-label'>Customer Satisfaction</div></div>
+        <div class='metric-box'><div class='metric-number'>20+</div><div class='metric-label'>Years Experience</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills & Expertise</h2>
+      <div class='skills-grid'>
+        <div class='skill-tag'>Scaling Operations</div>
+        <div class='skill-tag'>Process Optimization</div>
+        <div class='skill-tag'>Remote Team Leadership</div>
+        <div class='skill-tag'>Data-Driven Decisions</div>
+        <div class='skill-tag'>Product Launch</div>
+        <div class='skill-tag'>Marketing Funnels</div>
+        <div class='skill-tag'>Customer Success</div>
+        <div class='skill-tag'>Team Management</div>
+        <div class='skill-tag'>AI & Automation</div>
+        <div class='skill-tag'>Cross-Functional Leadership</div>
+      </div>
+    </section>
+
+    <section class='contact-section'>
+      <h3>Let's Connect</h3>
+      <p style='color: #CBD5E1; margin-bottom: 15px;'>I'm always interested in discussing operations challenges and opportunities.</p>
+      <a href='mailto:miguezablah@gmail.com'>miguezablah@gmail.com</a><br>
+      <a href='tel:+34610938772'>+34 610 938 772</a><br>
+      <p style='color: #CBD5E1; margin-top: 15px;'>📍 Barcelona, Spain</p>
+    </section>
+  </div>
+</body>
+</html>
